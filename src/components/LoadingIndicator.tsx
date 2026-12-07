@@ -7,13 +7,23 @@ type Props = {
   message: string;
   /** Show nothing until this many ms have passed, so quick loads don't flicker (계획 D5). */
   delayMs?: number;
+  /** After `laterMs`, switch to this message (DESIGN2 §9.13 Long Wait). It is read out again. */
+  laterMessage?: string;
+  laterMs?: number;
 };
 
 /** DESIGN2 §9.13. Spinner hidden from screen readers; message read politely. Reduce motion → message only. */
-export function LoadingIndicator({ message, delayMs = 0 }: Props) {
+export function LoadingIndicator({ message, delayMs = 0, laterMessage, laterMs = 5000 }: Props) {
   const t = useTheme();
   const [visible, setVisible] = useState(delayMs === 0);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [late, setLate] = useState(false);
+
+  useEffect(() => {
+    if (!laterMessage) return;
+    const id = setTimeout(() => setLate(true), laterMs);
+    return () => clearTimeout(id);
+  }, [laterMessage, laterMs]);
 
   useEffect(() => {
     if (delayMs === 0) return;
@@ -40,7 +50,7 @@ export function LoadingIndicator({ message, delayMs = 0 }: Props) {
         </View>
       )}
       <AppText color="secondary" accessibilityLiveRegion="polite">
-        {message}
+        {late && laterMessage ? laterMessage : message}
       </AppText>
     </View>
   );

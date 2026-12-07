@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@/theme';
 import { AppText } from './AppText';
 
-type Hierarchy = 'cta' | 'primary' | 'secondary';
+type Hierarchy = 'cta' | 'primary' | 'secondary' | 'tertiary';
 
 type Props = {
   label: string;
@@ -14,7 +14,8 @@ type Props = {
   accessibilityHint?: string;
 };
 
-/** DESIGN2 §9.1. CTA is used only for "Search by photo" on Home. Pressed = color swap, no ripple. */
+/** DESIGN2 §9.1. CTA is used only for "Search by photo" on Home. Pressed = color swap, no ripple.
+ * Tertiary = text button (brand color + underline, pressed = opacity) for light "go back" actions like "Search again". */
 export function Button({ label, onPress, hierarchy = 'primary', size = 'large', icon: Icon, accessibilityHint }: Props) {
   const t = useTheme();
   const c = t.color;
@@ -23,6 +24,23 @@ export function Button({ label, onPress, hierarchy = 'primary', size = 'large', 
     primary: { bg: c.action.primary.bg, bgPressed: c.action.primary.bgPressed, fg: 'inverse', icon: c.icon.inverse, border: undefined },
     secondary: { bg: c.action.secondary.bg, bgPressed: c.action.secondary.bgPressed, fg: 'primary', icon: c.icon.primary, border: c.border.default },
   } as const;
+  if (hierarchy === 'tertiary') {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityHint={accessibilityHint}
+        onPress={onPress}
+        style={({ pressed }) => [
+          styles.base,
+          { minHeight: size === 'large' ? t.sizes.controlLarge : t.sizes.touchMin, paddingHorizontal: t.layout.insetControl, opacity: pressed ? t.opacities.pressed : 1 },
+        ]}
+      >
+        <AppText variant="label" color="brand" style={styles.underline}>
+          {label}
+        </AppText>
+      </Pressable>
+    );
+  }
   const v = look[hierarchy];
   return (
     <Pressable
@@ -56,4 +74,5 @@ export function Button({ label, onPress, hierarchy = 'primary', size = 'large', 
 
 const styles = StyleSheet.create({
   base: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch' },
+  underline: { textDecorationLine: 'underline' },
 });

@@ -22,3 +22,31 @@ export interface RecentResult {
   items: RecentItem[];
   readFailed: boolean;
 }
+
+/* ---------- Search results (계획_결과화면) ---------- */
+
+/** One product row on the Results screen (기획서2 §5: names, company, dosage form, kind). */
+export interface ProductSummary {
+  itemSeq: string;
+  nameEn: string;
+  nameKo: string;
+  kind: ProductKind;
+  /** Manufacturer, English spelling (계획 D8). */
+  company: string;
+  /** Dosage form in English ("Ointment"). Missing for some products. */
+  form?: string;
+  /** checking = card held back for review (계획 D7, 기획서2 S-0-3). */
+  status: 'ready' | 'checking';
+}
+
+/** GET /api/search result. `via` matches the server's SearchResult; the screen does not show it (계획 D6). */
+export interface SearchResponse {
+  query: string;
+  via: 'korean' | 'alias' | 'guess' | 'none';
+  items: ProductSummary[];
+}
+
+/** Search failure kinds (rule R08). offline/timeout → "No internet connection", quota/server → "Search isn't working". */
+export type SearchErrorKind = 'offline' | 'timeout' | 'quota' | 'server';
+
+export const MIN_QUERY = 2;
