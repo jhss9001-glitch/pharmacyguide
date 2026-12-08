@@ -32,9 +32,19 @@ export function Button({ label, onPress, hierarchy = 'primary', size = 'large', 
         onPress={onPress}
         style={({ pressed }) => [
           styles.base,
-          { minHeight: size === 'large' ? t.sizes.controlLarge : t.sizes.touchMin, paddingHorizontal: t.layout.insetControl, opacity: pressed ? t.opacities.pressed : 1 },
+          {
+            minHeight: size === 'large' ? t.sizes.controlLarge : t.sizes.touchMin,
+            paddingHorizontal: t.layout.insetControl,
+            gap: t.layout.gapInline,
+            opacity: pressed ? t.opacities.pressed : 1,
+          },
         ]}
       >
+        {Icon ? (
+          <View accessible={false} importantForAccessibility="no">
+            <Icon size={t.sizes.iconM} color={t.color.icon.brand} />
+          </View>
+        ) : null}
         <AppText variant="label" color="brand" style={styles.underline}>
           {label}
         </AppText>

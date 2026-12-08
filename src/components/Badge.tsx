@@ -5,18 +5,19 @@ import { AppText } from './AppText';
 
 type Props = {
   label: string;
-  /** DESIGN2 §9.8: neutral = held back ("Checking"), brand = product kind. */
-  tone?: 'neutral' | 'brand';
+  /** DESIGN2 §9.8: neutral = held back ("Checking"), info = "Auto-translated", brand = product kind. */
+  tone?: 'neutral' | 'info' | 'brand';
   icon?: LucideIcon;
 };
 
 /** DESIGN2 §9.8 Badge. Not interactive; the icon is hidden from screen readers. */
 export function Badge({ label, tone = 'brand', icon: Icon }: Props) {
   const t = useTheme();
-  const look =
-    tone === 'neutral'
-      ? { bg: t.color.bg.subtle, fg: 'secondary', icon: t.color.icon.secondary }
-      : { bg: t.color.bg.brandSubtle, fg: 'brand', icon: t.color.icon.brand };
+  const look = {
+    neutral: { bg: t.color.bg.subtle, fg: 'secondary', icon: t.color.icon.secondary },
+    info: { bg: t.color.bg.infoSubtle, fg: 'info', icon: t.color.icon.info },
+    brand: { bg: t.color.bg.brandSubtle, fg: 'brand', icon: t.color.icon.brand },
+  }[tone];
   return (
     <View
       style={{
@@ -35,7 +36,7 @@ export function Badge({ label, tone = 'brand', icon: Icon }: Props) {
           <Icon size={t.sizes.iconS} color={look.icon} />
         </View>
       ) : null}
-      <AppText variant="detail2" color={look.fg as 'secondary' | 'brand'}>
+      <AppText variant="detail2" color={look.fg as 'secondary' | 'info' | 'brand'}>
         {label}
       </AppText>
     </View>

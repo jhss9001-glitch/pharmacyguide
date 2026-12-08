@@ -50,3 +50,57 @@ export interface SearchResponse {
 export type SearchErrorKind = 'offline' | 'timeout' | 'quota' | 'server';
 
 export const MIN_QUERY = 2;
+
+/* ---------- Product card (계획_카드화면) ---------- */
+
+/** One translated line. Back-translations and check details stay on the server (계획 C13). */
+export interface CardItem {
+  en: string;
+}
+
+export type CardGroupKind = 'uses' | 'directions' | 'warning' | 'doNot' | 'notWith' | 'askBefore' | 'stop' | 'other' | 'storage' | 'plain';
+
+export interface CardGroup {
+  kind: CardGroupKind;
+  /** English heading from the label ("Do not use if"); '' when the label has none. */
+  titleEn: string;
+  items: CardItem[];
+}
+
+/** One part of the MFDS Korean original, shown as-is in the sheet (계획 C6). */
+export interface OriginalSection {
+  title: string;
+  text: string;
+}
+
+/** GET /api/card result when the card is public (기획서2 §5 카드 구성). */
+export interface ProductCard {
+  itemSeq: string;
+  kind: ProductKind;
+  nameEn: string;
+  nameKo: string;
+  company: string;
+  /** Main ingredients in English. */
+  ingredients: string;
+  /** One-line "what it's for" in English. */
+  summary: string | null;
+  directions: CardGroup[];
+  /** Includes a 'storage' group, shown with the ingredients (계획 C5). */
+  warnings: CardGroup[];
+  uses: CardGroup[];
+  /** false → "Auto-translated" badge (S-5-6). */
+  reviewed: boolean;
+  original: OriginalSection[];
+}
+
+/** checking = held back for review, missing, or could not be made (S-0-3, S-8-1, 계획 C8). */
+export type CardResult = { status: 'ok'; card: ProductCard } | { status: 'checking' };
+
+export type CardErrorKind = 'offline' | 'timeout' | 'quota' | 'server';
+
+/** 기획서2 §3: source line by kind. */
+export const SOURCE_LINE: Record<ProductKind, string> = {
+  otc: 'Translated from the MFDS-approved label',
+  supplement: 'Translated from the MFDS-registered label',
+};
+export const PERSONAL_NOTE = 'This may vary by person. Talk to a pharmacist or doctor before use.';

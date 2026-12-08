@@ -27,6 +27,7 @@ export const color = {
     brandSubtle: p.teal[50],
     infoSubtle: p.info[50],
     negativeSubtle: p.negative[50],
+    cautionSubtle: p.caution[50],
     scrim: p.overlay[48],
   },
   border: {
@@ -44,6 +45,8 @@ export const color = {
     onCta: p.navy[900],
     brand: p.teal[600],
     negative: p.negative[600],
+    caution: p.caution[600],
+    info: p.info[600],
   },
   /** Decorative marks (kind dot, section rule). The kind is always also written as text (WCAG 1.4.1). */
   mark: {
@@ -89,6 +92,9 @@ export const sizes = {
   progress: z.m,
   /** v3.1.0: app mark tile in the Home hero. */
   brandMark: z.m,
+  /** Bottom sheet handle: width size/l 40, height space/xxs 4 (DESIGN2 §6.1). */
+  sheetHandleWidth: z.l,
+  sheetHandleHeight: s.xxs,
 } as const;
 
 export const radii = {
@@ -101,6 +107,7 @@ export const radii = {
   /** v3.1.0: Home hero bottom corners and the app mark tile. */
   hero: r.xl,
   brandMark: r.s,
+  handle: r.full,
 } as const;
 
 export const strokes = { default: st.xs, strong: st.s } as const;

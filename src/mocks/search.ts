@@ -96,3 +96,8 @@ export const SEARCH_MOCK_ERROR: Partial<Record<SearchMockCase, SearchErrorKind>>
 /** Normal answer time (no loading indicator), and the slow case (shows "Almost there…" after 5 s). */
 export const SEARCH_MOCK_MS = 200;
 export const SEARCH_MOCK_SLOW_MS = 6500;
+
+/** Any mock product by ID (the card mock reuses the names). */
+export function findMockProduct(itemSeq: string): ProductSummary | undefined {
+  return [...TABLE.flatMap((row) => row.items), ...MANY].find((x) => x.itemSeq === itemSeq);
+}

@@ -3,6 +3,7 @@
  * Dev only: `?mock=search-…` on web or EXPO_PUBLIC_MOCK_CASE=search-… answers from src/mocks/search.ts (see mockCase.ts). */
 import { lookupMock, SEARCH_MOCK_ERROR, SEARCH_MOCK_ITEMS, SEARCH_MOCK_MS, SEARCH_MOCK_SLOW_MS, type SearchMockCase } from '@/mocks/search';
 import { currentSearchMockCase } from './mockCase';
+import { abortError, wait } from './net';
 import { MIN_QUERY, type ProductKind, type ProductSummary, type SearchErrorKind, type SearchResponse } from './types';
 
 /** Give up after this long and show "No internet connection" (계획 D10, rule R08). */
@@ -16,19 +17,6 @@ export class SearchError extends Error {
     this.kind = kind;
   }
 }
-
-const abortError = () => Object.assign(new Error('Aborted'), { name: 'AbortError' });
-
-/** Waits `ms`, or rejects early with an AbortError when the screen goes away. */
-const wait = (ms: number, signal?: AbortSignal) =>
-  new Promise<void>((resolve, reject) => {
-    if (signal?.aborted) return reject(abortError());
-    const id = setTimeout(resolve, ms);
-    signal?.addEventListener('abort', () => {
-      clearTimeout(id);
-      reject(abortError());
-    });
-  });
 
 const KINDS: readonly ProductKind[] = ['otc', 'supplement'];
 const VIAS: readonly SearchResponse['via'][] = ['korean', 'alias', 'guess', 'none'];
