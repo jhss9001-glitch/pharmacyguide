@@ -122,3 +122,30 @@ export type PhotoErrorKind = SearchErrorKind;
 
 /** Camera permission as the camera screen needs it (계획 K7). */
 export type CameraAccess = 'checking' | 'undetermined' | 'granted' | 'denied';
+
+/** Privacy policy (계획_개인정보 P5): the same JSON is served by the server's /privacy page. */
+export type PolicyLang = 'en' | 'ko';
+
+export interface PolicySection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface PolicyDoc {
+  title: string;
+  effectiveLabel: string;
+  intro: string[];
+  sections: PolicySection[];
+  contactHeading: string;
+  contact: string[];
+  /** Label of the button that switches to the other language, and its accessible name. */
+  switchLabel: string;
+  switchA11y: string;
+}
+
+export interface PrivacyPolicy {
+  version: string;
+  effectiveDate: string;
+  languages: Record<PolicyLang, PolicyDoc>;
+}

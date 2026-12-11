@@ -12,6 +12,9 @@ export const textStyles = {
   body1: style(f.uiRegular, fs.s, lh.m),
   body2: style(f.uiRegular, fs.xs, lh.s),
   body2Ko: style(f.ko, fs.xs, lh.s),
+  /** Korean privacy policy (계획_개인정보): Pretendard Regular only, so headings are larger, not bold. */
+  heading4Ko: style(f.ko, fs.m, lh.l),
+  body1Ko: style(f.ko, fs.s, lh.m),
   label: style(f.uiMedium, fs.s, lh.m),
   detail1: style(f.uiMedium, fs.xs, lh.xs),
   detail2: style(f.uiMedium, fs.xxs, lh.xxs),

@@ -52,7 +52,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "test": "jest --watchAll=false"
+    "test": "jest --watchAll=false",
+    "check:privacy": "node ./scripts/check-privacy.mjs"
   },
   "private": true,
   "jest": {
