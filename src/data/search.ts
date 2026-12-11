@@ -4,6 +4,7 @@
 import { lookupMock, SEARCH_MOCK_ERROR, SEARCH_MOCK_ITEMS, SEARCH_MOCK_MS, SEARCH_MOCK_SLOW_MS, type SearchMockCase } from '@/mocks/search';
 import { currentSearchMockCase } from './mockCase';
 import { abortError, wait } from './net';
+import { cachedResult } from './resultCache';
 import { MIN_QUERY, type ProductKind, type ProductSummary, type SearchErrorKind, type SearchResponse } from './types';
 
 /** Give up after this long and show "No internet connection" (계획 D10, rule R08). */
@@ -106,6 +107,9 @@ async function fromMock(mockCase: SearchMockCase, query: string, signal?: AbortS
 export async function searchProducts(q: string, signal?: AbortSignal): Promise<SearchResponse> {
   const query = q.trim();
   if (query.length < MIN_QUERY) return { query, via: 'none', items: [] };
+  // A photo search just answered for this name (camera → Results): use it instead of searching again
+  const fromPhoto = cachedResult(query);
+  if (fromPhoto) return fromPhoto;
   const mockCase = currentSearchMockCase();
   return mockCase ? fromMock(mockCase, query, signal) : fromServer(query, signal);
 }

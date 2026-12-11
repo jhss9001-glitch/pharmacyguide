@@ -17,6 +17,8 @@ export const color = {
     info: p.info[700],
     negative: p.negative[700],
     caution: p.caution[800],
+    /** Camera screen text on bg.media (DESIGN2 §3.5). */
+    onMedia: p.base.white,
   },
   bg: {
     canvas: p.sand[50],
@@ -29,6 +31,8 @@ export const color = {
     negativeSubtle: p.negative[50],
     cautionSubtle: p.caution[50],
     scrim: p.overlay[48],
+    /** Camera screen control areas, dark in every mode. */
+    media: p.gray[900],
   },
   border: {
     subtle: p.sand[100],
@@ -47,6 +51,7 @@ export const color = {
     negative: p.negative[600],
     caution: p.caution[600],
     info: p.info[600],
+    onMedia: p.base.white,
   },
   /** Decorative marks (kind dot, section rule). The kind is always also written as text (WCAG 1.4.1). */
   mark: {
@@ -59,6 +64,8 @@ export const color = {
     primary: { bg: p.gray[900], bgPressed: p.gray[700] },
     secondary: { bg: p.base.white, bgPressed: p.gray[100] },
     disabled: { bg: p.gray[100] },
+    /** Camera shutter: a plain circle, so its edge contrast on bg.media counts (WCAG 1.4.11). */
+    shutter: { bg: p.base.white, bgPressed: p.gray[300] },
   },
 } as const;
 
@@ -95,6 +102,8 @@ export const sizes = {
   /** Bottom sheet handle: width size/l 40, height space/xxs 4 (DESIGN2 §6.1). */
   sheetHandleWidth: z.l,
   sheetHandleHeight: s.xxs,
+  /** Camera shutter diameter (DESIGN2 §9.10). */
+  shutter: z.xxxl,
 } as const;
 
 export const radii = {

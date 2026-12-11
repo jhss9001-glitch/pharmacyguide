@@ -1,8 +1,8 @@
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { setStatusBarStyle } from 'expo-status-bar';
 import { Camera, Pill, ShieldCheck, TriangleAlert } from 'lucide-react-native';
-import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useCallback, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View, type TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { CtaIconButton } from '@/components/CtaIconButton';
@@ -32,6 +32,9 @@ export default function HomeScreen() {
   const [recent, setRecent] = useState<RecentItem[] | null>(null); // null = still reading
   const [readFailed, setReadFailed] = useState(false);
   const [removed, setRemoved] = useState<RecentItem | null>(null);
+  const inputRef = useRef<TextInputInstance>(null);
+  // Camera "Type the name" (Can't Read Photo) comes back here with focus=1 (계획_카메라 K6)
+  const { focus } = useLocalSearchParams<{ focus?: string }>();
 
   // Re-read when Home comes back into view (a card may have been opened).
   // The navy hero runs under the status bar, so Home uses light status bar icons.
@@ -44,11 +47,15 @@ export default function HomeScreen() {
         setRecent(r.items);
         setReadFailed(r.readFailed);
       });
+      if (focus === '1') {
+        router.setParams({ focus: undefined });
+        setTimeout(() => inputRef.current?.focus(), 0);
+      }
       return () => {
         active = false;
         setStatusBarStyle('dark');
       };
-    }, []),
+    }, [focus, router]),
   );
 
   const search = (raw: string) => {
@@ -135,7 +142,7 @@ export default function HomeScreen() {
         <View style={{ marginTop: -overlap, paddingHorizontal: t.layout.screenMargin }}>
           <View style={[styles.searchRow, { gap: t.layout.gapInline }]}>
             <View style={styles.flex}>
-              <SearchField shape="pill" value={query} onChangeText={onChangeQuery} onSubmit={() => search(query)} error={error} />
+              <SearchField shape="pill" inputRef={inputRef} value={query} onChangeText={onChangeQuery} onSubmit={() => search(query)} error={error} />
             </View>
             <CtaIconButton icon={Camera} accessibilityLabel="Search by photo" onPress={() => router.push('/camera')} />
           </View>

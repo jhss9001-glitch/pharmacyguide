@@ -1,6 +1,6 @@
 import { OctagonAlert, Search, X } from 'lucide-react-native';
-import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { useState, type Ref } from 'react';
+import { Pressable, StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
 import { useTheme } from '@/theme';
 import { AppText } from './AppText';
 
@@ -12,10 +12,12 @@ type Props = {
   placeholder?: string;
   /** v3.1.0: `pill` = round ends + float shadow (Home, over the hero edge). */
   shape?: 'default' | 'pill';
+  /** Lets a screen move focus here (camera "Type the name" → Home). */
+  inputRef?: Ref<TextInputInstance>;
 };
 
 /** DESIGN2 §9.3. Enter key = search; no separate search button. */
-export function SearchField({ value, onChangeText, onSubmit, error, placeholder = 'e.g. Madecassol, 마데카솔', shape = 'default' }: Props) {
+export function SearchField({ value, onChangeText, onSubmit, error, placeholder = 'e.g. Madecassol, 마데카솔', shape = 'default', inputRef }: Props) {
   const t = useTheme();
   const [focused, setFocused] = useState(false);
   const borderColor = error ? t.color.border.negative : focused ? t.color.border.focus : t.color.border.default;
@@ -43,6 +45,7 @@ export function SearchField({ value, onChangeText, onSubmit, error, placeholder 
           <Search size={t.sizes.iconM} color={t.color.icon.secondary} />
         </View>
         <TextInput
+          ref={inputRef}
           accessibilityLabel="Search products"
           value={value}
           onChangeText={onChangeText}

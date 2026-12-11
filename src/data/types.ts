@@ -104,3 +104,21 @@ export const SOURCE_LINE: Record<ProductKind, string> = {
   supplement: 'Translated from the MFDS-registered label',
 };
 export const PERSONAL_NOTE = 'This may vary by person. Talk to a pharmacist or doctor before use.';
+
+/* ---------- Photo search (계획_카메라) ---------- */
+
+/** POST /api/photo-search: the name read from the package + the usual search result (계획 K1, K3). */
+export interface PhotoSearchFound extends SearchResponse {
+  status: 'ok';
+  /** The product name Gemini read on the package (shown as the search term). */
+  extracted: string;
+}
+
+/** `unreadable` = no product name could be read from the photo (Can't Read Photo). */
+export type PhotoSearchResponse = PhotoSearchFound | { status: 'unreadable' };
+
+/** Same kinds as search (rule R08): offline/timeout → No internet, quota/server → isn't working. */
+export type PhotoErrorKind = SearchErrorKind;
+
+/** Camera permission as the camera screen needs it (계획 K7). */
+export type CameraAccess = 'checking' | 'undetermined' | 'granted' | 'denied';
